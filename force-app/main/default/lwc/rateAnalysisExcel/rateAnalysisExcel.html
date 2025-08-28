@@ -1,0 +1,190 @@
+<template>
+    <lightning-card title="Review Rate Analysis">
+        <div class="slds-p-horizontal_medium slds-p-vertical_small">
+            <lightning-input type="search" label="Search Product" onchange={handleSearch}></lightning-input>
+            <div class="slds-m-top_small">
+                <lightning-button label="Download PDF" icon-name="utility:download" onclick={downloadPdf}></lightning-button>
+                <lightning-button label="Export Multi-Sheet Excel" icon-name="utility:table" onclick={downloadExcel} class="slds-m-left_small"></lightning-button>
+                <lightning-button label="3-Level Rate Analysis" onclick={toggle3LevelView} class="slds-m-left_small"></lightning-button>
+            </div>
+        </div>
+
+        <!-- 3-Level View Toggle -->
+        <template if:true={show3LevelView}>
+    <lightning-card title="3-Level Rate Analysis Preview">
+        <div class="slds-p-around_medium">
+            <lightning-button label="Download 3-Level Excel" onclick={download3LevelExcel}></lightning-button>
+
+            <template for:each={threeLevelSections} for:item="section" for:index="sIndex">
+                <div key={section.section} class="slds-box slds-theme_shade slds-m-bottom_small">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <strong>{section.section}</strong>
+                        <lightning-button-icon
+                            icon-name="utility:chevrondown"
+                            alternative-text="Toggle Section"
+                            data-sectionindex={sIndex}
+                            onclick={toggle3LevelSection}>
+                        </lightning-button-icon>
+                    </div>
+
+                    <template if:true={section._expanded}>
+                        <template for:each={section.categories} for:item="cat" for:index="cIndex">
+                            <div key={cat.exId} class="slds-m-left_medium">
+                                <div class="slds-grid slds-grid_align-spread">
+                                    <strong>{cat.exId} - {cat.name}</strong>
+                                    <lightning-button-icon
+                                        icon-name="utility:chevrondown"
+                                        alternative-text="Toggle Category"
+                                        data-sectionindex={sIndex}
+                                        data-catindex={cIndex}
+                                        onclick={toggle3LevelSection}>
+                                    </lightning-button-icon>
+                                </div>
+
+                                <template if:true={cat._expanded}>
+                                    <template for:each={cat.descriptions} for:item="desc" for:index="dIndex">
+                                        <div key={desc.dExId} class="slds-m-left_medium">
+                                            <div class="slds-grid slds-grid_align-spread">
+                                                <span>{desc.dExId} - {desc.name}</span>
+                                                <lightning-button-icon
+                                                    icon-name="utility:chevrondown"
+                                                    alternative-text="Toggle Description"
+                                                    data-sectionindex={sIndex}
+                                                    data-catindex={cIndex}
+                                                    data-descindex={dIndex}
+                                                    onclick={toggle3LevelSection}>
+                                                </lightning-button-icon>
+                                            </div>
+
+                                            <template if:true={desc._expanded}>
+                                                <ul class="slds-m-left_large slds-list_dotted">
+                                                    <template for:each={desc.packages} for:item="pkg">
+                                                        <li key={pkg.pExId}>{pkg.pExId} - {pkg.name}</li>
+                                                    </template>
+                                                </ul>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
+
+
+
+        <!-- Tree View -->
+        <template if:true={filteredTreeData}>
+            <div class="slds-box slds-box_xx-small slds-theme_default">
+                <div class="slds-text-heading_medium">{filteredTreeData.name}</div>
+                <div class="slds-text-body_regular">
+                    <strong>Tender:</strong> {filteredTreeData.relatedTenderName} &nbsp;&nbsp;
+                    <strong>Project:</strong> {filteredTreeData.relatedProjectName}
+                </div>
+            </div>
+
+            <template for:each={sectionMap} for:item="section">
+                <div key={section.section} class="slds-m-top_medium">
+                    <div style="background-color:#f3f2f2; padding:10px; border-radius:4px;" class="slds-text-heading_small slds-text-color_default">
+                        Section: {section.section}
+                    </div>
+
+                    <template for:each={section.categories} for:item="category">
+                        <div key={category.exId} class="slds-m-top_medium">
+                            <div class="slds-box slds-theme_shade">
+                                <div class="slds-grid slds-grid_align-spread">
+                                    <strong>{category.name} ({category.exId})</strong>
+                                    <lightning-button-icon
+                                        icon-name="utility:chevrondown"
+                                        alternative-text="Toggle"
+                                        onclick={toggle}
+                                        data-key={category.exId}
+                                        data-type="category"
+                                        data-section={section.section}>
+                                    </lightning-button-icon>
+                                </div>
+
+                                <template if:true={category._expanded}>
+                                    <template for:each={category.descriptions} for:item="desc">
+                                        <div key={desc.dExId} class="slds-box slds-theme_alert-texture slds-m-top_x-small">
+                                            <div class="slds-grid slds-grid_align-spread">
+                                                <strong>{desc.name} ({desc.dExId})</strong>
+                                                <lightning-button-icon
+                                                    icon-name="utility:chevrondown"
+                                                    alternative-text="Toggle"
+                                                    onclick={toggle}
+                                                    data-key={desc.dExId}
+                                                    data-type="description"
+                                                    data-section={section.section}>
+                                                </lightning-button-icon>
+                                            </div>
+
+                                            <template if:true={desc._expanded}>
+                                                <template for:each={desc.packages} for:item="pkg">
+                                                    <div key={pkg.pExId} class="slds-box slds-theme_default slds-m-top_x-small">
+                                                        <div class="slds-grid slds-grid_align-spread">
+                                                            <strong>{pkg.name} ({pkg.pExId})</strong>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:chevrondown"
+                                                                alternative-text="Toggle"
+                                                                onclick={toggle}
+                                                                data-key={pkg.pExId}
+                                                                data-type="package"
+                                                                data-section={section.section}>
+                                                            </lightning-button-icon>
+                                                        </div>
+
+                                                        <template if:true={pkg._expanded}>
+                                                            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-m-top_small">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Type</th>
+                                                                        <th>Product</th>
+                                                                        <th>Constant</th>
+                                                                        <th>Base Rate</th>
+                                                                        <th>Tender Rate</th>
+                                                                        <th>Final Rate Without OHP</th>
+                                                                        <th>Final Rate With OHP</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <template for:each={pkg.products} for:item="prod">
+                                                                        <tr key={prod.id}>
+                                                                            <td>{prod.type}</td>
+                                                                            <td>{prod.name}</td>
+                                                                            <td>{prod.quantity}</td>
+                                                                            <td>₹{prod.rate}</td>
+                                                                            <td>₹{prod.saleRate}</td>
+                                                                            <td>₹{prod.amount}</td>
+                                                                            <td>₹{prod.amountWithOHP}</td>
+                                                                        </tr>
+                                                                    </template>
+                                                                </tbody>
+                                                            </table>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <div class="slds-m-top_medium slds-text-heading_small">
+                Total Amount: ₹{totalAmount}
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error">Error loading data</p>
+        </template>
+    </lightning-card>
+</template>

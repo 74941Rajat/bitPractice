@@ -1,0 +1,48 @@
+<apex:page controller="OpportunityRateAnalysisReportController"
+           contentType="application/vnd.ms-excel#TenderRateAnalysisReport.xls"
+           cache="true">
+    <h2 style="font-size:18px;">{!groupedRateAnalyses[0].tenderName} Tender Rate Analysis Report</h2>
+
+    <apex:repeat value="{!groupedRateAnalyses}" var="group">
+        <h3 style="font-size:16px;">Rate Analysis: {!group.rateAnalysisName}</h3>
+        <p style="font-size:14px;"><b>Tender:</b> {!group.tenderName} | <b>Project:</b> {!group.projectName}</p>
+
+        <table border="1" cellpadding="6" cellspacing="0" width="100%" style="border-collapse:collapse; font-size:14px;">
+            <thead style="background-color:#f2f2f2;">
+                <tr>
+                    <th>Section</th>
+                    <th>Category</th>
+                    <th>Amount With OHP</th>
+                    <th>Amount Without OHP</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!group.sectionMap}" var="section">
+                    <apex:variable var="records" value="{!group.sectionMap[section]}" />
+                    <apex:variable var="index" value="{!0}" />
+
+                    <apex:repeat value="{!records}" var="trn">
+                        <tr>
+                            <!-- Merge section column using rowspan -->
+                            <apex:outputPanel rendered="{!index == 0}">
+                                <td rowspan="{!records.size}" style="vertical-align:middle;">{!section}</td>
+                            </apex:outputPanel>
+                            <td>{!trn.Category_on_Tender__c}</td>
+                            <td>{!trn.Amt_with_OHP__c}</td>
+                            <td>{!trn.sum_of_description_Amt__c}</td>
+                        </tr>
+                        <apex:variable var="index" value="{!index + 1}" />
+                    </apex:repeat>
+                </apex:repeat>
+
+                <!-- Total Row -->
+                <tr style="font-weight: bold; background-color: #f9f9f9;">
+                    <td colspan="2" style="text-align: right;">Total:</td>
+                    <td>{!group.totalWithOHP}</td>
+                    <td>{!group.totalWithoutOHP}</td>
+                </tr>
+            </tbody>
+        </table>
+        <br/>
+    </apex:repeat>
+</apex:page>

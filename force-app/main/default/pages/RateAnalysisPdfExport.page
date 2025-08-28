@@ -1,0 +1,87 @@
+<apex:page controller="RateAnalysisExportController" renderAs="pdf" showHeader="false" sidebar="false">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="application/pdf"/>
+</head>
+<body style="font-family: Arial, sans-serif; font-size: 10pt; margin: 20px;">
+
+    <!-- Company Header -->
+    <table style="width: 100%; border-bottom: 2px solid #000; margin-bottom: 20px; padding-bottom: 10px;">
+        <tr>
+            <td style="width: 80px; vertical-align: top;">
+                <img src="{!URLFOR($Resource.SconLogo)}" style="height: 60px;" />
+            </td>
+            <td style="padding-left: 15px; vertical-align: top; font-size: 11px;">
+                <div style="font-size: 16px; font-weight: bold;">SCON PROJECTS PVT LTD</div>
+                SAMARTH HOUSE, Survey No. 116/3/1, 3/3, 3/10,<br/>
+                Pune-Bangalore Highway, Nr. Shell Petrol Pump,<br/>
+                Warje, Pune, Maharashtra, INDIA 411058<br/>
+                Phone: +91-20-25286425<br/>
+                Email: info@sconprojects.com
+            </td>
+        </tr>
+    </table>
+
+    <h2 style="text-align:center; text-decoration:underline;">Rate Analysis Report</h2>
+
+    <p><b>Tender Name:</b> {!relatedTenderName}</p>
+    <p><b>Project Name:</b> {!relatedProjectName}</p>
+
+    <!-- Section Loop -->
+    <apex:repeat value="{!sectionToCategories}" var="sectionName">
+        <hr style="border: 2px double #000; margin: 18px 0;" />
+        <h3><b>Section: {!sectionName}</b></h3>
+
+        <!-- Category Loop -->
+        <apex:repeat value="{!sectionToCategories[sectionName]}" var="cat">
+            <table width="100%" border="1" cellpadding="6" cellspacing="0" bgcolor="#f0f8ff" style="margin-bottom:10px;">
+                <tr>
+                    <td colspan="7" style="font-weight:bold; font-size:12px;">
+                        Category: {!cat.exId} - {!cat.name}
+                    </td>
+                </tr>
+
+                <!-- Description Loop -->
+                <apex:repeat value="{!cat.descriptions}" var="desc">
+                    <tr>
+                        <td colspan="7" style="font-weight:bold;">Description: {!desc.dExId} - {!desc.name}</td>
+                    </tr>
+
+                    <!-- Package Loop -->
+                    <apex:repeat value="{!desc.packages}" var="pkg">
+                        <tr>
+                            <td colspan="7" style="font-style:italic;">Package: {!pkg.pExId} - {!pkg.name}</td>
+                        </tr>
+
+                        <!-- Product Table Header -->
+                        <tr style="background-color:#eaeaea; font-weight:bold;">
+                            <th>Type</th>
+                            <th>Product</th>
+                            <th>Constant</th>
+                            <th>Base Rate</th>
+                            <th>Tender Rate</th>
+                            <th>Final Rate Without OHP</th>
+                            <th>Final Rate With OHP</th>
+                        </tr>
+
+                        <!-- Product Rows -->
+                        <apex:repeat value="{!pkg.products}" var="prod">
+                            <tr>
+                                <td>{!prod.type}</td>
+                                <td>{!prod.name}</td>
+                                <td>{!prod.quantity}</td>
+                                <td>₹{!prod.rate}</td>
+                                <td>₹{!prod.saleRate}</td>
+                                <td>₹{!prod.amount}</td>
+                                <td>₹{!prod.amountWithOHP}</td>
+                            </tr>
+                        </apex:repeat>
+                    </apex:repeat>
+                </apex:repeat>
+            </table>
+        </apex:repeat>
+    </apex:repeat>
+
+</body>
+</html>
+</apex:page>

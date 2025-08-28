@@ -1,0 +1,56 @@
+<apex:page controller="RateAnalysisExportController"
+           contentType="application/vnd.ms-excel#Rate_Analysis_Report.xls"
+           showHeader="false" sidebar="false">
+    <html>
+    <head>
+        <style>
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #ccc; padding: 4px; font-size: 11pt; }
+            th { background-color: #eef; }
+        </style>
+    </head>
+    <body>
+        <h2>Rate Analysis Excel Export</h2>
+        <p><b>Rate Analysis:</b> {!rateAnalysisName}</p>
+        <p><b>Tender:</b> {!relatedTenderName}</p>
+        <p><b>Project:</b> {!relatedProjectName}</p>
+
+        <apex:repeat value="{!sectionToCategories}" var="sectionName">
+            <h3>Section: {!sectionName}</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Section</th>
+                        <th>ExId</th><th>Category</th>
+                        <th>DExId</th><th>Description</th>
+                        <th>PExId</th><th>Package</th>
+                        <th>Type</th><th>Product</th>
+                        <th>Quantity</th><th>Rate</th><th>Sale Rate</th><th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!sectionToCategories[sectionName]}" var="cat">
+                        <apex:repeat value="{!cat.descriptions}" var="desc">
+                            <apex:repeat value="{!desc.packages}" var="pkg">
+                                <apex:repeat value="{!pkg.products}" var="prod">
+                                    <tr>
+                                        <td>{!sectionName}</td>
+                                        <td>{!cat.exId}</td><td>{!cat.name}</td>
+                                        <td>{!desc.dExId}</td><td>{!desc.name}</td>
+                                        <td>{!pkg.pExId}</td><td>{!pkg.name}</td>
+                                        <td>{!prod.type}</td><td>{!prod.name}</td>
+                                        <td>{!prod.quantity}</td>
+                                        <td>{!prod.rate}</td><td>{!prod.saleRate}</td><td>{!prod.amount}</td>
+                                        <td style="color:red;">DEBUG: {!cat.exId}</td>
+
+                                    </tr>
+                                </apex:repeat>
+                            </apex:repeat>
+                        </apex:repeat>
+                    </apex:repeat>
+                </tbody>
+            </table>
+        </apex:repeat>
+    </body>
+    </html>
+</apex:page>

@@ -1,0 +1,80 @@
+<apex:page controller="SynopsReportSectionwiseController" sidebar="false" showHeader="false">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .center-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            background-color: #f4f6f9;
+        }
+
+        .note-text {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .download-button {
+            font-size: 48px;
+            padding: 30px 60px;
+            background-color: #0070d2;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .download-button:hover {
+            background-color: #005bb5;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(0, 112, 210, 0.7);
+            }
+            70% {
+                transform: scale(1.02);
+                box-shadow: 0 0 0 10px rgba(0, 112, 210, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(0, 112, 210, 0);
+            }
+        }
+    </style>
+
+    <div class="center-wrapper">
+        <div class="note-text">
+            Note: Please click on this button to Download the Synopsis Report
+        </div>
+
+        <apex:form >
+            <apex:commandButton value="Download Excel and Redirect"
+                                onclick="downloadAndRedirect(); return false;"
+                                styleClass="download-button"/>
+        </apex:form>
+    </div>
+
+    <script>
+        function downloadAndRedirect() {
+            window.open('/apex/synopsReportExcel?id={!synopsisRecord.Id}', '_blank');
+            setTimeout(function () {
+                window.location.href = '/{!synopsisRecord.Id}';
+            }, 3000);
+        }
+    </script>
+</apex:page>

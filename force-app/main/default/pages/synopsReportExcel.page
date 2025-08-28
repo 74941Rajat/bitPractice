@@ -1,0 +1,117 @@
+<apex:page standardController="Synopsis__c" extensions="SynopsReportSectionwiseController"
+           contentType="application/vnd.ms-excel#SynopsisReport_{!synopsisRecord.Name}.xls"
+           cache="true"
+           applyHtmlTag="false"
+           showHeader="false"
+           sidebar="false">
+    <head>
+        <meta http-equiv="Content-Disposition" content="attachment; filename=SynopsisReport_{!synopsisRecord.Name}.xls"/>
+    </head>
+   
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th colspan="2">Synopsis Report for: {!synopsisRecord.Name}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- General Information Section -->
+            <tr><th colspan="2">1. General Information</th></tr>
+            <tr><td>Prebid Date</td><td><apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!synopsisRecord.Prebid_Date__c}" />
+                        </apex:outputText></td></tr>
+            <tr><td>Prebid Place</td><td>{!synopsisRecord.Prebid_Place__c}</td></tr>
+            <tr><td>Prebid Time</td><td>{!PrebidTimeFormatted}</td></tr>
+            <tr><td>Date/Time of Submission</td><td><apex:outputText value="{!SubmissionDateTimeIST}" /></td></tr>
+            <tr><td>Documents to be Submitted with Tender</td><td>{!synopsisRecord.Documents_to_be_submitted_with_Tender__c}</td></tr>
+            <tr><td>Sealed Address</td><td>{!synopsisRecord.Sealed_tenders_Address_to__c}</td></tr>
+            <tr><td>Mode of Submission</td><td>{!synopsisRecord.Mode_Of_submission__c}</td></tr>
+            <tr><td>Construction Period</td><td>{!synopsisRecord.Construction_period__c}</td></tr>
+            <tr><td>Expected Start Date</td><td><apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!synopsisRecord.Expected_starting_date__c}" />
+                        </apex:outputText></td></tr>
+            <tr><td>Completion Date</td><td><apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!synopsisRecord.Completion_date__c}" />
+                        </apex:outputText></td></tr>
+            <tr><td>Mobilisation Period</td><td>{!synopsisRecord.Mobilisation_Period__c}</td></tr>
+            <tr><td>Safety Requirement</td><td>{!synopsisRecord.Special_safety_Requirement_in_Tender__c}</td></tr>
+            <tr><td>Interim RA Payment Condition</td><td>{!synopsisRecord.Interim_R_A_Payment_Condition__c}</td></tr>
+            <tr><td>Interim Certification Period</td><td>{!synopsisRecord.Interim_R_A_Bill_Certification_Period__c}</td></tr>
+            <tr><td>Interim Amount</td><td>{!synopsisRecord.Interim_R_A_Bill_submission_Amount__c}</td></tr>
+            <tr><td>Interim Submission Period</td><td>{!synopsisRecord.Interim_R_A_Bill_submission_Period__c}</td></tr>
+            <tr><td>Final Bill Cert. Period</td><td>{!synopsisRecord.Final_Bill_Certification_Period__c}</td></tr>
+            <tr><td>Final Claim Period</td><td>{!synopsisRecord.Final_Bill_claim_period__c}</td></tr>
+            <tr><td>Final Payment Period</td><td>{!synopsisRecord.Final_Bill_Payment_Period__c}</td></tr>
+            <tr><td>Final Completion Certificate</td><td>{!synopsisRecord.Final_Completion_Cetificate__c}</td></tr>
+            <tr><td>Interest on Delayed Payment</td><td>{!synopsisRecord.Interest_on_delayed_payment__c}</td></tr>
+
+            <!-- Commercial & Legal Conditions -->
+            <tr><th colspan="2">2. Commercial And Legal Conditions</th></tr>
+            <tr><td>Amount of EMD</td><td>{!synopsisRecord.Amount_of_EMD__c}</td></tr>
+            <tr><td>Mode of EMD</td><td>{!synopsisRecord.Mode_of_EMD__c}</td></tr>
+            <tr><td>Validity of EMD</td><td><apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!synopsisRecord.Validity_of_EMD__c}" />
+                        </apex:outputText></td></tr>
+            <tr><td>Mobilization Advance</td><td>{!synopsisRecord.Mobilization_Advance__c}</td></tr>
+            <tr><td>Mobilization Conditions</td><td>{!synopsisRecord.Mobilization_conditions__c}</td></tr>
+            <tr><td>Recovery of Mobilization Advance</td><td>{!synopsisRecord.Recovery_of_Mobilization_Advance__c}</td></tr>
+            <tr><td>Recovery of Secure Advance</td><td>{!synopsisRecord.Recovery_of_secure_advance__c}</td></tr>
+            <tr><td>Mobilisation BG Format</td><td>{!synopsisRecord.Mobilisation_BG_Points_Format__c}</td></tr>
+            <tr><td>Secured Material Advance</td><td>{!synopsisRecord.Secured_Material_Advance__c}</td></tr>
+            <tr><td>Performance BG Points</td><td>{!synopsisRecord.Performance_BG_Points__c}</td></tr>
+            <tr><td>Performance Bond</td><td>{!synopsisRecord.Performance_Bond__c}</td></tr>
+            <tr><td>Performance Guarantee</td><td>{!synopsisRecord.Performance_Guarantee__c}</td></tr>
+            <tr><td>Refund of Security Deposit</td><td>{!synopsisRecord.Refund_of_security_deposit__c}</td></tr>
+            <tr><td>Security Deposit</td><td>{!synopsisRecord.Security_Deposit__c}</td></tr>
+            <tr><td>Retention</td><td>{!synopsisRecord.Retention__c}</td></tr>
+            <tr><td>Retention Limit</td><td>{!synopsisRecord.Retention_Limit__c}</td></tr>
+            <tr><td>Deduction of Retention</td><td>{!synopsisRecord.Deduction_of_Retention_Money__c}</td></tr>
+            <tr><td>Release of Retention</td><td>{!synopsisRecord.Release_of_Retention__c}</td></tr>
+            <tr><td>Any Other Penalty</td><td>{!synopsisRecord.Any_other_penalty__c}</td></tr>
+            <tr><td>Penalty for Delay</td><td>{!synopsisRecord.Penalty_for_delay__c}</td></tr>
+            <tr><td>L.D.</td><td>{!synopsisRecord.L_D__c}</td></tr>
+            <tr><td>Maximum Penalty Limit</td><td>{!synopsisRecord.Maximum_penalty_limit__c}</td></tr>
+            <tr><td>Interim Penalty</td><td>{!synopsisRecord.Interim_Penalty__c}</td></tr>
+            <tr><td>Limit of LD Application</td><td>{!synopsisRecord.Limit_of_LD_application__c}</td></tr>
+
+            <!-- Additional Info: Synopsis Line Items -->
+            <tr><th colspan="2">3. Additional Information</th></tr>
+            <apex:repeat value="{!synopsisRecord.Synopsis_Line_Items__r}" var="item">
+                <tr><td>Type of Item</td><td>{!item.Type_of_Item__c}</td></tr>
+                <tr><td>Item Name</td><td>{!item.Item_Name__c}</td></tr>
+                <tr><td>Item Details</td><td>{!item.Item_Details__c}</td></tr>
+                
+                <tr><td colspan="2"><hr/></td></tr>
+            </apex:repeat>
+
+            <!-- Related Opportunity(Tender) & Project -->
+            <tr><th colspan="2">4. Related Opportunity And Project</th></tr>
+            <apex:repeat value="{!synopsisRecord.Projects_Synopsis__r}" var="projSyn">
+                <apex:outputPanel rendered="{!NOT(ISNULL(projSyn.Opportunity__r.Name))}">
+                    <tr><td>Opportunity</td><td>{!projSyn.Opportunity__r.Name}</td></tr>
+                </apex:outputPanel>
+                <tr><td>Project Name</td><td>{!projSyn.Project__r.Name}</td></tr>
+                <tr><td>Type</td><td>{!projSyn.Project__r.Type_of_Project__c}</td></tr>
+                <tr><td colspan="2"><hr/></td></tr>
+            </apex:repeat>
+
+            <!-- Checklist of Documents Section -->
+<tr><th colspan="2">5. Checklist of Documents</th></tr>
+<apex:repeat value="{!AllChecklistDocuments}" var="chk">
+    <tr><td>Document Name</td><td>{!chk.Document_Name__c}</td></tr>
+    <tr><td>Required</td><td>{!chk.Required__c}</td></tr>
+    <tr><td>Submitted</td><td>{!chk.Submitted__c}</td></tr>
+    <tr>
+        <td>File Link</td>
+        <td>
+            <apex:outputLink value="{!chk.File_Link__c}" target="_blank">{!chk.File_Link__c}</apex:outputLink>
+        </td>
+    </tr>
+    <tr><td colspan="2"><hr/></td></tr>
+</apex:repeat>
+
+            
+            
+        </tbody>
+    </table>
+</apex:page>

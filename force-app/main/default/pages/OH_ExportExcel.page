@@ -1,0 +1,71 @@
+<apex:page controller="RateAnalysisOHExportController" contentType="application/vnd.ms-excel#OverheadExport.xls" cache="true">
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 10pt; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #999; padding: 5px; text-align: left; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+
+    <h2>Tender Analysis for Site Overheads</h2>
+    <h3>TENDER FOR: {!tenderName}</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sr. No</th>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Unit</th>
+                <th>Rate</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <apex:variable var="grandTotal" value="{!0}" />
+            
+            <apex:repeat value="{!categoryOrder}" var="cat">
+                <!-- Category Header -->
+                <tr>
+                    <td><b>{!categoryLetterMap[cat]}</b></td>
+                    <td colspan="5"><b>{!cat}</b></td>
+                </tr>
+
+                <apex:variable var="srNo" value="{!0}" />
+                <apex:variable var="categoryTotal" value="{!0}" />
+
+                <apex:repeat value="{!categoryToDescriptions[cat]}" var="rec">
+                    <apex:variable var="srNo" value="{!srNo + 1}" />
+                    <apex:variable var="categoryTotal" value="{!categoryTotal + rec.Amount__c}" />
+                    <apex:variable var="grandTotal" value="{!grandTotal + rec.Amount__c}" />
+                    <tr>
+                        <td>{!srNo}</td>
+                        <td>{!rec.Overhead_Description__r.Name}</td>
+                        <td>{!rec.Quantity__c}</td>
+                        <td>{!rec.Number_of_Months__c}</td>
+                        <td>{!rec.Rate__c}</td>
+                        <td>{!rec.Amount__c}</td>
+                    </tr>
+                </apex:repeat>
+
+                <!-- Category Total Row -->
+                <tr>
+                    <td colspan="5" style="text-align:right;"><b>Total for {!cat}</b></td>
+                    <td><b>{!categoryTotal}</b></td>
+                </tr>
+            </apex:repeat>
+
+            <!-- Grand Total Row -->
+            <tr style="background-color:#e8e8e8;">
+                <td colspan="5" style="text-align:right;"><b>Grand Total</b></td>
+                <td><b>{!grandTotal}</b></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
+</apex:page>

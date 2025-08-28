@@ -1,0 +1,15 @@
+<template>
+    <div style="display: flex; width: 100%; align-items: flex-end; gap: 0.5rem;">
+        <lightning-input type="search" label="Search" variant="label-hidden" placeholder="Search..." value={searchValue}
+            onchange={handleSearchChange} style="flex-grow: 1;"></lightning-input>
+    
+        <lightning-button label="Search" variant="brand" onclick={handleSearchClick}></lightning-button>
+    </div>
+      
+      
+      
+
+    <lightning-datatable key-field="Id" data={data} columns={columns} column-widths-mode="auto" max-row-selection="1"
+        onrowselection={handleRowSelection}>
+    </lightning-datatable>
+</template>

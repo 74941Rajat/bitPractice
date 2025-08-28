@@ -1,0 +1,84 @@
+<apex:page controller="OpportunityRateAnalysisReportController">
+    <apex:form >
+       <apex:sectionHeader title="{!groupedRateAnalyses[0].tenderName} Tender Rate Analysis Report" />
+
+
+        <!-- Export Buttons -->
+        <apex:pageBlock title="Export Options">
+            <apex:commandButton value="Download PDF" action="{!null}">
+                <apex:actionSupport event="onclick" rerender="none"
+                    oncomplete="window.open('/apex/OpportunityRateAnalysisPDF?id={!opportunityId}', '_blank')" />
+            </apex:commandButton>
+
+            <apex:commandButton value="Export to Excel" action="{!null}">
+                <apex:actionSupport event="onclick" rerender="none"
+                    oncomplete="window.open('/apex/OpportunityRateAnalysisExcel?id={!opportunityId}', '_blank')" />
+            </apex:commandButton>
+        </apex:pageBlock>
+
+        <!-- Main Grouped Report -->
+        <apex:repeat value="{!groupedRateAnalyses}" var="group">
+            <apex:pageBlock title="Rate Analysis: {!group.rateAnalysisName}">
+                <p><b>Tender Name:</b> {!group.tenderName}</p>
+                <p><b>Project Name:</b> {!group.projectName}</p>
+
+                <table border="1" width="100%" cellpadding="5" cellspacing="0" style="border-collapse: collapse;">
+                    <thead style="background-color: #f2f2f2;">
+                        <tr>
+                            <th>Section</th>
+                            <th>Category</th>
+                            <th>Amount With OHP</th>
+                            <th>Amount Without OHP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+    <apex:repeat value="{!group.sectionMap}" var="section">
+        <apex:variable var="records" value="{!group.sectionMap[section]}" />
+        <apex:variable var="index" value="{!0}" />
+        <apex:repeat value="{!records}" var="trn">
+    <tr>
+        <apex:outputPanel rendered="{!index == 0}">
+            <td rowspan="{!records.size}" style="vertical-align: middle;">{!section}</td>
+        </apex:outputPanel>
+        <td>{!trn.Category_on_Tender__c}</td>
+        <td>
+            &#8377;
+<apex:outputText value="{0, number, ##,##0.00}">
+                <apex:param value="{!trn.Amt_with_OHP__c}" />
+            </apex:outputText>
+        </td>
+        <td>
+           &#8377;
+<apex:outputText value="{0, number, ##,##0.00}">
+                <apex:param value="{!trn.sum_of_description_Amt__c}" />
+            </apex:outputText>
+        </td>
+    </tr>
+    <apex:variable var="index" value="{!index + 1}" />
+</apex:repeat>
+
+<!-- Total Row -->
+<tr style="font-weight: bold; background-color: #f9f9f9;">
+    <td colspan="2" style="text-align: right;">Total:</td>
+    <td>
+        &#8377;
+<apex:outputText value="{0, number, ##,##0.00}">
+            <apex:param value="{!group.totalWithOHP}" />
+        </apex:outputText>
+    </td>
+    <td>
+        &#8377;
+<apex:outputText value="{0, number, ##,##0.00}">
+            <apex:param value="{!group.totalWithoutOHP}" />
+        </apex:outputText>
+    </td>
+</tr>
+
+    </apex:repeat>
+</tbody>
+
+                </table>
+            </apex:pageBlock>
+        </apex:repeat>
+    </apex:form>
+</apex:page>

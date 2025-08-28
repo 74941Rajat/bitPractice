@@ -1,0 +1,191 @@
+<apex:page standardController="Synopsis__c" extensions="SynopsReportSectionwiseController" renderAs="pdf">
+    <html>
+        <head>
+            <style type="text/css">
+                body {
+                    font-family: Arial, sans-serif;
+                    font-size: 11px;
+                    margin: 20px;
+                }
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 10px;
+                    margin-bottom: 20px;
+                }
+                th, td {
+                    border: 1px solid #666;
+                    padding: 6px;
+                    vertical-align: top;
+                }
+                th {
+                    background-color: #f2f2f2;
+                    font-weight: bold;
+                }
+                .empty-message {
+                    font-style: italic;
+                    color: #666;
+                    text-align: center;
+                }
+            </style>
+        </head>
+        <body>
+
+            <!-- Header -->
+            <table style="width: 100%; border-bottom: 2px solid #000; margin-bottom: 20px; padding-bottom: 10px;">
+                <tr>
+                    <td style="width: 80px; vertical-align: top;">
+                        <img src="{!URLFOR($Resource.SconLogo)}" style="height: 60px;" />
+                    </td>
+                    <td style="padding-left: 15px; vertical-align: top; font-size: 11px;">
+                        <div style="font-size: 16px; font-weight: bold;">SCON PROJECTS PVT LTD</div>
+                        SAMARTH HOUSE, Survey No. 116/3/1, 3/3, 3/10,<br/>
+                        Pune-Bangalore Highway, Nr. Shell Petrol Pump,<br/>
+                        Warje, Pune, Maharashtra, INDIA 411058<br/>
+                        Phone: +91-20-25286425<br/>
+                        Email: info@sconprojects.com
+                    </td>
+                </tr>
+            </table>
+
+            <h2 style="text-align: center; text-decoration: underline;">SYNOPSIS REPORT</h2>
+            <p><b>Tender Name:</b> {!synopsisRecord.Name}</p>
+
+            <!-- Section 1 -->
+            <apex:pageBlock title="1. General Information">
+                <table border="1">
+                    <tr><td><b>Prebid Date</b></td><td><apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!synopsisRecord.Prebid_Date__c}" />
+                        </apex:outputText></td>
+                        <td><b>Prebid Place</b></td><td>{!synopsisRecord.Prebid_Place__c}</td></tr>
+                    <tr><td><b>Prebid Time</b></td><td>{!PrebidTimeFormatted}</td>
+                        <td><b>Date/Time of Submission</b></td><td><apex:outputText value="{!SubmissionDateTimeIST}" />
+					</td></tr>
+                    <tr><td><b>Documents to be Submitted with Tender</b></td><td>{!synopsisRecord.Documents_to_be_submitted_with_Tender__c}</td>
+                        <td><b>Sealed Address</b></td><td>{!synopsisRecord.Sealed_tenders_Address_to__c}</td></tr>
+                    <tr><td><b>Mode of Submission</b></td><td>{!synopsisRecord.Mode_Of_submission__c}</td><td><b>Construction Period</b></td><td>{!synopsisRecord.Construction_period__c}</td></tr>
+                    <tr><td><b>Expected Start Date</b></td><td><apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!synopsisRecord.Expected_starting_date__c}" />
+                        </apex:outputText></td>
+                        <td><b>Completion Date</b></td><td><apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!synopsisRecord.Completion_date__c}" />
+                        </apex:outputText></td></tr>
+                    <tr><td><b>Mobilisation Period</b></td><td>{!synopsisRecord.Mobilisation_Period__c}</td><td><b>Special Safety Requirement</b></td><td>{!synopsisRecord.Special_safety_Requirement_in_Tender__c}</td></tr>
+                    <tr><td><b>Interim RA Payment</b></td><td>{!synopsisRecord.Interim_R_A_Payment_Condition__c}</td><td><b>RA Bill Cert. Period</b></td><td>{!synopsisRecord.Interim_R_A_Bill_Certification_Period__c}</td></tr>
+                    <tr><td><b>RA Bill Amount</b></td><td>{!synopsisRecord.Interim_R_A_Bill_submission_Amount__c}</td><td><b>RA Bill Period</b></td><td>{!synopsisRecord.Interim_R_A_Bill_submission_Period__c}</td></tr>
+                    <tr><td><b>Final Bill Cert. Period</b></td><td>{!synopsisRecord.Final_Bill_Certification_Period__c}</td><td><b>Final Claim Period</b></td><td>{!synopsisRecord.Final_Bill_claim_period__c}</td></tr>
+                    <tr><td><b>Final Payment Period</b></td><td>{!synopsisRecord.Final_Bill_Payment_Period__c}</td><td><b>Completion Cert.</b></td><td>{!synopsisRecord.Final_Completion_Cetificate__c}</td></tr>
+                    <tr><td><b>Interest on Delay</b></td><td colspan="3">{!synopsisRecord.Interest_on_delayed_payment__c}</td></tr>
+                </table>
+            </apex:pageBlock>
+
+            <!-- Section 2 -->
+            <apex:pageBlock title="2. Commercial And Legal Conditions">
+                <table border="1">
+                    <tr><td><b>Amount of EMD</b></td><td>{!synopsisRecord.Amount_of_EMD__c}</td><td><b>Mode of EMD</b></td><td>{!synopsisRecord.Mode_of_EMD__c}</td></tr>
+                    <tr><td><b>Validity of EMD</b></td><td><apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!synopsisRecord.Validity_of_EMD__c}" />
+                        </apex:outputText></td><td><b>Mobilization Advance</b></td><td>{!synopsisRecord.Mobilization_Advance__c}</td></tr>
+                    <tr><td><b>Mobilization Conditions</b></td><td>{!synopsisRecord.Mobilization_conditions__c}</td><td><b>Recovery of Mobil. Adv.</b></td><td>{!synopsisRecord.Recovery_of_Mobilization_Advance__c}</td></tr>
+                    <tr><td><b>Recovery of Secure Adv.</b></td><td>{!synopsisRecord.Recovery_of_secure_advance__c}</td><td><b>BG Format</b></td><td>{!synopsisRecord.Mobilisation_BG_Points_Format__c}</td></tr>
+                    <tr><td><b>Secured Material Advance</b></td><td>{!synopsisRecord.Secured_Material_Advance__c}</td><td><b>Performance BG Points</b></td><td>{!synopsisRecord.Performance_BG_Points__c}</td></tr>
+                    <tr><td><b>Performance Bond</b></td><td>{!synopsisRecord.Performance_Bond__c}</td><td><b>Performance Guarantee</b></td><td>{!synopsisRecord.Performance_Guarantee__c}</td></tr>
+                    <tr><td><b>Refund of Security</b></td><td>{!synopsisRecord.Refund_of_security_deposit__c}</td><td><b>Security Deposit</b></td><td>{!synopsisRecord.Security_Deposit__c}</td></tr>
+                    <tr><td><b>Retention</b></td><td>{!synopsisRecord.Retention__c}</td><td><b>Retention Limit</b></td><td>{!synopsisRecord.Retention_Limit__c}</td></tr>
+                    <tr><td><b>Deduction of Retention</b></td><td>{!synopsisRecord.Deduction_of_Retention_Money__c}</td><td><b>Release of Retention</b></td><td>{!synopsisRecord.Release_of_Retention__c}</td></tr>
+                    <tr><td><b>Any Other Penalty</b></td><td>{!synopsisRecord.Any_other_penalty__c}</td><td><b>Penalty for Delay</b></td><td>{!synopsisRecord.Penalty_for_delay__c}</td></tr>
+                    <tr><td><b>L.D.</b></td><td>{!synopsisRecord.L_D__c}</td><td><b>Max Penalty Limit</b></td><td>{!synopsisRecord.Maximum_penalty_limit__c}</td></tr>
+                    <tr><td><b>Interim Penalty</b></td><td>{!synopsisRecord.Interim_Penalty__c}</td><td><b>LD Application Limit</b></td><td>{!synopsisRecord.Limit_of_LD_application__c}</td></tr>
+                </table>
+            </apex:pageBlock>
+
+           <!-- Section 3 -->
+<apex:pageBlock title="3. Additional Information">
+    <table border="1">
+        <tr>
+            <th>Type of Item</th>
+            <th>Item Name</th>
+            <th>Item Details</th>
+        </tr>
+        <apex:repeat value="{!synopsisRecord.Synopsis_Line_Items__r}" var="lineItem">
+            <tr>
+                <td>{!lineItem.Type_of_Item__c}</td>
+                <td>{!lineItem.Item_Name__c}</td>
+                <td>{!lineItem.Item_Details__c}</td>
+            </tr>
+        </apex:repeat>
+        <apex:outputPanel rendered="{!ISBLANK(synopsisRecord.Synopsis_Line_Items__r)}">
+            <tr>
+                <td colspan="3" class="empty-message">No line items found.</td>
+            </tr>
+        </apex:outputPanel>
+    </table>
+</apex:pageBlock>
+
+            <!-- Section 4 -->
+            <apex:pageBlock title="4. Related Opportunity(Tender) And Project">
+    <!--<p><b>Opportunity(Tender) (from Synopsis):</b> {!synopsisRecord.Opportunity_Tender__r.Name}</p>-->
+    
+    <table border="1">
+        <tr>
+            <th>Opportunity(Tender)</th>
+            
+            <th>Project Name</th>
+            
+            <th>Type of Project</th>
+            
+        </tr>
+        
+        <apex:repeat value="{!synopsisRecord.Projects_Synopsis__r}" var="projSyn">
+            <tr>
+                <td>
+                    <apex:outputText value="{!projSyn.Opportunity__r.Name}" rendered="{!NOT(ISBLANK(projSyn.Opportunity__r.Name))}" />
+                </td>
+                
+                <td>{!projSyn.Project__r.Name}</td>
+              
+                <td>{!projSyn.Project__r.Type_of_Project__c}</td>
+                
+            </tr>
+        </apex:repeat>
+
+        <apex:outputPanel rendered="{!ISBLANK(synopsisRecord.Projects_Synopsis__r)}">
+            <tr>
+                <td colspan="4" class="empty-message">No related project found.</td>
+            </tr>
+        </apex:outputPanel>
+    </table>
+</apex:pageBlock>
+
+<!-- Section 5 -->
+<apex:pageBlock title="5. Checklist of Documents (Linked to Opportunity(Tender))">
+    <table border="1" cellspacing="0" cellpadding="4" style="width:100%;">
+        <tr>
+            <th>Document Name</th>
+            <th>Required</th>
+            <th>Submitted</th>
+            <th>File Link</th>
+        </tr>
+
+        <apex:repeat value="{!checklistDocs}" var="doc">
+            <tr>
+                <td>{!doc.Document_Name__c}</td>
+                <td><apex:outputText value="{!IF(doc.Required__c, 'Yes', 'No')}"/></td>
+                <td><apex:outputText value="{!IF(doc.Submitted__c, 'Yes', 'No')}"/></td>
+                <td>{!doc.File_Link__c}</td>
+            </tr>
+        </apex:repeat>
+
+        <apex:outputPanel rendered="{!ISBLANK(checklistDocs)}">
+            <tr>
+                <td colspan="4" style="text-align:center; font-style:italic;">
+                    No checklist documents found.
+                </td>
+            </tr>
+        </apex:outputPanel>
+    </table>
+</apex:pageBlock>
+
+        </body>
+    </html>
+</apex:page>

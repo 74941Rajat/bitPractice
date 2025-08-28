@@ -1,0 +1,41 @@
+<template>
+    <template if:true={isComposite}>
+        <lightning-card>
+
+            <!-- Header -->
+            <div class="slds-grid slds-grid_align-spread slds-p-around_small slds-border_bottom">
+
+                <div class="slds-media slds-media_center">
+                    <div class="slds-media__body slds-p-left_medium">
+                        <div style="font-size: 1.5rem; font-weight: 600; color: #1B5297;">
+                            Composite Products
+                        </div>
+                        <div class="slds-m-top_small">
+                            <lightning-combobox name="Price Book" label="Select Price Book"
+                                placeholder="Choose a Price Book" options={pricebookOptions} onchange={handlePricebook}>
+                            </lightning-combobox>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slds-m-left_small">
+                    <lightning-button label="New" onclick={handleNew} variant="brand" icon-name="utility:add">
+                    </lightning-button>
+                </div>
+
+            </div>
+
+            <!-- New Composite Product Modal -->
+            <template if:true={showModal}>
+                <c-new-composite-product record-id={recordId} onclose={handleClose}>
+                </c-new-composite-product>
+            </template>
+
+            <!-- Data Table -->
+            <lightning-datatable key-field="Id" data={compositeProducts} columns={columns} onrowaction={handleRowAction}
+                draft-values={draftValues} onsave={handleSave} hide-checkbox-column column-widths-mode="auto">
+            </lightning-datatable>
+
+        </lightning-card>
+    </template>
+</template>

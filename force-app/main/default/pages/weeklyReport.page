@@ -1,0 +1,63 @@
+<apex:page controller="WeeklyReportController" sidebar="false" showHeader="false">
+
+    <apex:form >
+        <apex:pageBlock title="Weekly Tender Report">
+            <apex:commandButton value="Download Excel" action="{!null}" onclick="window.open('/apex/WeeklyOpportunityExcel', '_blank'); return false;" />
+
+
+            <br /><br />
+
+            <!-- Loop through all Opportunity Stages -->
+            <apex:repeat value="{!stageNames}" var="stage">
+                <h2 style="margin-top:20px; font-size:16px; font-weight:bold;">Stage: {!stage}</h2>
+                <apex:pageBlockTable value="{!stageToWrapperMap[stage]}" var="wrap">
+                    <!-- Opportunity Name Column -->
+                    <apex:column value="{!wrap.opp.Name}" headerValue="Tender Name" />
+                    
+                    <!-- Project Name Column -->
+                   <!-- <apex:column value="{!wrap.opp.Project__r.Name}" headerValue="Project Name" />-->
+                    
+                    <!-- Project Location Column -->
+                    <apex:column value="{!wrap.projectLocation}" headerValue="Project Location" />
+
+
+                    <!-- Scope of Project Column -->
+                    <apex:column value="{!wrap.scopeName}" headerValue="Scope of Project" />
+                    
+                    
+                    <!-- Opportunity Stage Column 
+                    <apex:column value="{!wrap.opp.StageName}" headerValue="Opportunity Stage" /> -->
+
+                     <!-- Date Time of Submission Column -->
+                    <apex:column value="{!wrap.currentSubmissionDate}" headerValue="Date Time of Submission" />
+
+
+                    
+                    <!-- Opportunity Amount Column -->
+                    <apex:column value="{!wrap.currentAmount}" headerValue="Tender Amount" />
+
+                    
+                </apex:pageBlockTable>
+                <br />
+            </apex:repeat>
+        </apex:pageBlock>
+    </apex:form>
+
+    <script>
+        function exportToExcel() {
+            let table = document.querySelector('table');
+            if (!table) {
+                alert('No data to export!');
+                return;
+            }
+            let html = table.outerHTML;
+            let url = 'data:application/vnd.ms-excel,' + escape(html);
+            let link = document.createElement('a');
+            link.href = url;
+            link.download = 'Weekly_Opportunity_Report.xls';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</apex:page>

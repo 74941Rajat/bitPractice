@@ -1,0 +1,84 @@
+<template>
+    <lightning-card title="Import / Delete Hierarchy Data">
+        <div class="slds-p-around_medium">
+
+            <!-- CSV Upload -->
+            <!-- <lightning-file-upload label="Upload CSV File" name="fileUploader" accept=".csv"
+                onuploadfinished={handleUploadFinished}>
+            </lightning-file-upload> -->
+            <template if:true={csvFileName}>
+                <p class="slds-m-top_x-small slds-text-body_small">Uploaded File: {csvFileName}</p>
+            </template>
+
+            <!-- Styled Excel Upload (no native Choose File UI) -->
+            <div class="slds-form-element slds-m-top_medium">
+                <label class="slds-form-element__label" for="excelFile">Upload Excel File</label>
+                <div class="slds-form-element__control">
+                    <div class="slds-file-selector slds-file-selector_files">
+                        <div class="slds-file-selector__dropzone">
+                            <!-- HIDDEN native file input -->
+                            <input type="file" accept=".xls,.xlsx" id="excelFile" onchange={handleExcelFileChange}
+                            multiple
+                                class="slds-file-selector__input"
+                                style="opacity: 0; width: 0; height: 0; position: absolute;" />
+
+                            <!-- Styled label acts as upload button -->
+                            <label class="slds-file-selector__body" for="excelFile">
+                                <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                    <svg class="slds-button__icon slds-button__icon_left" aria-hidden="true">
+                                        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#upload"></use>
+                                    </svg>
+                                    Upload Files
+                                </span>
+                                <span class="slds-file-selector__text slds-medium-show">Or drop files</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <template if:true={excelFileName}>
+                    <p class="slds-m-top_x-small slds-text-body_small">Uploaded File: {excelFileName}</p>
+                </template>
+            </div>
+
+        </div>
+
+        <div class="slds-p-around_medium slds-grid slds-gutters">
+            <div class="slds-col">
+                <lightning-button class="slds-p-around_small" label="Import Data" variant="brand"
+                    onclick={handleImportData} disabled={isLoading}>
+                </lightning-button>
+
+                <lightning-button label="Delete All" variant="destructive" onclick={handleDeleteData}
+                    disabled={isLoading}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="slds-p-around_medium">
+                <lightning-spinner alternative-text="Processing..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Confirmation Modal -->
+        <template if:true={showConfirmModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header slds-modal__header_empty">
+                        <h2 class="slds-text-heading_medium">Confirm Deletion</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p>Are you sure you want to delete all data for this Rate Analysis?</p>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button variant="neutral" label="Cancel" onclick={cancelDelete}>
+                        </lightning-button>
+                        <lightning-button variant="destructive" label="Delete" onclick={confirmDelete}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </lightning-card>
+</template>

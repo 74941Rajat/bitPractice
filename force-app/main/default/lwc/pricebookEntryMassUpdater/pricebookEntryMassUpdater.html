@@ -1,0 +1,33 @@
+<template>
+    <lightning-card title="Mass Update Pricebook Entries">
+        <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <lightning-input type="search" label="Search Product" value={searchKey}
+                    onchange={handleSearchChange}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <lightning-input label="New Unit Price" type="number" value={unitPrice} onchange={handleInputChange}
+                    name="UnitPrice"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <lightning-input label="New Discount %" type="number" step="0.01" value={discount}
+                    onchange={handleInputChange} name="Discount__c"></lightning-input>
+            </div>
+        </div>
+
+        <lightning-button class="slds-m-left_medium" variant="brand" label="Update Selected Entries"
+            onclick={handleMassUpdate} disabled={isLoading}></lightning-button>
+
+        <template if:true={isLoading}>
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <lightning-spinner alternative-text="Updating..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <div style="height: 400px; overflow-y: auto;" class="slds-m-top_medium">
+            <lightning-datatable key-field="Id" data={allEntries} columns={columns} selected-rows={selectedRowIds}
+                onrowselection={handleRowSelection} show-row-number-column>
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+</template>

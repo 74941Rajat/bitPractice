@@ -1,0 +1,77 @@
+<apex:page standardController="Rate_Analysis__c"
+           extensions="RateAnalysisWorkItemReportController"
+           contentType="application/vnd.ms-excel#MaterialLabourReport.xls"
+           cache="true">
+
+    <h2>Rate Analysis: {!Rate_Analysis__c.Name}</h2>
+
+    <table width="100%">
+        <tr valign="top">
+            <!-- Material Section -->
+            <td style="width: 48%;">
+                <h3>Material</h3>
+                <table border="1" cellspacing="0" cellpadding="5" width="100%">
+                    <thead style="background-color: #D6EEEE;">
+                        <tr>
+                            <th>Product</th>
+                            <th>UOM</th>
+                            <th>Quantity</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <apex:repeat value="{!groupedItems['Material']}" var="item">
+                            <tr>
+                                <td>{!item.Product__r.Name}</td>
+                                <td>{!item.UOM__c}</td>
+                                <td>{!item.Quantity__c}</td>
+                                <td>{!item.Rate__c}</td>
+                                <td>{!item.Amount__c}</td>
+                            </tr>
+                        </apex:repeat>
+                       <tr style="font-weight:bold;">
+                                <td colspan="4" align="right">Total Material:</td>
+                                <td>{!totalMaterialAmount}</td>
+                            </tr>
+                    </tbody>
+                </table>
+            </td>
+
+            <!-- Spacer -->
+            <td style="width: 4%;"></td>
+
+            <!-- Labour Section -->
+            <td style="width: 48%;">
+                <h3>Labour</h3>
+                <table border="1" cellspacing="0" cellpadding="5" width="100%">
+                    <thead style="background-color: #D6EEEE;">
+                        <tr>
+                            <th>Product</th>
+                            <th>UOM</th>
+                            <th>Quantity</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <apex:repeat value="{!groupedItems['Labour']}" var="item">
+                            <tr>
+                                <td>{!item.Product__r.Name}</td>
+                                <td>{!item.UOM__c}</td>
+                                <td>{!item.Quantity__c}</td>
+                                <td>{!item.Rate__c}</td>
+                                <td>{!item.Amount__c}</td>
+                            </tr>
+                        </apex:repeat>
+                        <tr style="font-weight:bold;">
+                                <td colspan="4" align="right">Total Labour:</td>
+                                <td>{!totalLabourAmount}</td>
+                            </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+</apex:page>

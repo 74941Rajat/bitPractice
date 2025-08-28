@@ -1,0 +1,97 @@
+<apex:page standardController="Synopsis__c" extensions="SynopsReportSectionwiseController" renderAs="html">
+    <apex:form >
+        <apex:pageBlock title="Synopsis Report - Section-wise Tabular Format">
+            
+      
+            <!-- Download PDF Button 
+<apex:outputLink value="/apex/synopsReportSectionwisePDF?id={!Synopsis__c.Id}" target="_blank" styleClass="btn">
+    <apex:image value="/img/btn_pdf.gif" alt="Download PDF" title="Download PDF Report"/>
+</apex:outputLink>-->
+
+
+
+
+            <h2><b>Tender Name:</b> {!synopsisRecord.Name}</h2>
+            <hr/>
+
+            <!-- General Information -->
+            <apex:pageBlockSection title="General Information" columns="2">
+                <apex:outputField value="{!synopsisRecord.Prebid_Date__c}" />
+                <apex:outputField value="{!synopsisRecord.Prebid_Place__c}" />
+                <apex:outputField value="{!synopsisRecord.Prebid_Time__c}" />
+                <apex:outputField value="{!synopsisRecord.Date_Time_of_submission__c}" />
+                <apex:outputField value="{!synopsisRecord.Documents_to_be_submitted_with_Tender__c}" />
+                <apex:outputField value="{!synopsisRecord.Sealed_tenders_Address_to__c}" />
+                <apex:outputField value="{!synopsisRecord.Mode_Of_submission__c}" />
+                <apex:outputField value="{!synopsisRecord.Construction_period__c}" />
+                <apex:outputField value="{!synopsisRecord.Expected_starting_date__c}" />
+                <apex:outputField value="{!synopsisRecord.Completion_date__c}" />
+                <apex:outputField value="{!synopsisRecord.Mobilisation_Period__c}" />
+                <apex:outputField value="{!synopsisRecord.Special_safety_Requirement_in_Tender__c}" />
+                <apex:outputField value="{!synopsisRecord.Interim_R_A_Payment_Condition__c}" />
+                <apex:outputField value="{!synopsisRecord.Interim_R_A_Bill_Certification_Period__c}" />
+                <apex:outputField value="{!synopsisRecord.Interim_R_A_Bill_submission_Amount__c}" />
+                <apex:outputField value="{!synopsisRecord.Interim_R_A_Bill_submission_Period__c}" />
+                <apex:outputField value="{!synopsisRecord.Final_Bill_Certification_Period__c}" />
+                <apex:outputField value="{!synopsisRecord.Final_Bill_claim_period__c}" />
+                <apex:outputField value="{!synopsisRecord.Final_Bill_Payment_Period__c}" />
+                <apex:outputField value="{!synopsisRecord.Final_Completion_Cetificate__c}" />
+                <apex:outputField value="{!synopsisRecord.Interest_on_delayed_payment__c}" />
+            </apex:pageBlockSection>
+
+            <!-- Commercial & Legal Conditions -->
+            <apex:pageBlockSection title="Commercial & Legal Conditions" columns="2">
+                <apex:outputField value="{!synopsisRecord.Amount_of_EMD__c}" />
+                <apex:outputField value="{!synopsisRecord.Mode_of_EMD__c}" />
+                <apex:outputField value="{!synopsisRecord.Validity_of_EMD__c}" />
+                <apex:outputField value="{!synopsisRecord.Mobilization_Advance__c}" />
+                <apex:outputField value="{!synopsisRecord.Mobilization_conditions__c}" />
+                <apex:outputField value="{!synopsisRecord.Recovery_of_Mobilization_Advance__c}" />
+                <apex:outputField value="{!synopsisRecord.Recovery_of_secure_advance__c}" />
+                <apex:outputField value="{!synopsisRecord.Mobilisation_BG_Points_Format__c}" />
+                <apex:outputField value="{!synopsisRecord.Secured_Material_Advance__c}" />
+                <apex:outputField value="{!synopsisRecord.Performance_BG_Points__c}" />
+                <apex:outputField value="{!synopsisRecord.Performance_Bond__c}" />
+                <apex:outputField value="{!synopsisRecord.Performance_Guarantee__c}" />
+                <apex:outputField value="{!synopsisRecord.Refund_of_security_deposit__c}" />
+                <apex:outputField value="{!synopsisRecord.Security_Deposit__c}" />
+                <apex:outputField value="{!synopsisRecord.Retention__c}" />
+                <apex:outputField value="{!synopsisRecord.Retention_Limit__c}" />
+                <apex:outputField value="{!synopsisRecord.Deduction_of_Retention_Money__c}" />
+                <apex:outputField value="{!synopsisRecord.Release_of_Retention__c}" />
+                <apex:outputField value="{!synopsisRecord.Any_other_penalty__c}" />
+                <apex:outputField value="{!synopsisRecord.Penalty_for_delay__c}" />
+                <apex:outputField value="{!synopsisRecord.L_D__c}" />
+                <apex:outputField value="{!synopsisRecord.Maximum_penalty_limit__c}" />
+                <apex:outputField value="{!synopsisRecord.Interim_Penalty__c}" />
+                <apex:outputField value="{!synopsisRecord.Limit_of_LD_application__c}" />
+            </apex:pageBlockSection>
+
+            <!-- Line Items -->
+            <apex:pageBlockSection title="Additional Information - Synopsis Line Items" columns="1">
+                <apex:dataTable value="{!synopsisRecord.Synopsis_Line_Items__r}" var="lineItem" border="1" cellpadding="5" width="100%">
+                    <apex:column value="{!lineItem.Item_Name__c}" headerValue="Item Name"/>
+                    <apex:column value="{!lineItem.Item_Details__c}" headerValue="Item Details"/>
+                    <apex:column value="{!lineItem.Type_of_Item__c}" headerValue="Type of Item"/>
+                </apex:dataTable>
+            </apex:pageBlockSection>
+
+           <!-- Related Project/Opportunity -->
+<apex:pageBlockSection title="Related Opportunity & Project Details" columns="1">
+   <!-- <p><b>Opportunity (from Synopsis):</b> {!synopsisRecord.Opportunity_Tender__r.Name}</p>-->
+
+    <apex:dataTable value="{!synopsisRecord.Projects_Synopsis__r}" var="projSyn" border="1" cellpadding="5" width="100%">
+        <apex:column headerValue="Opportunity">
+            <apex:outputText value="{!projSyn.Opportunity__r.Name}" rendered="{!NOT(ISBLANK(projSyn.Opportunity__r.Name))}" />
+        </apex:column>
+        <apex:column headerValue="Project Name" value="{!projSyn.Project__r.Name}"/>
+       
+        <apex:column headerValue="Type of Project" value="{!projSyn.Project__r.Type_of_Project__c}"/>
+        
+    </apex:dataTable>
+</apex:pageBlockSection>
+
+
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

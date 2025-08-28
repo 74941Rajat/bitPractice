@@ -1,0 +1,76 @@
+<template>
+    <lightning-card title="Add Products">
+        <lightning-progress-indicator current-step={currentStep} type="base" variant="base">
+            <lightning-progress-step label="Step 1" value="1" onclick={handleonclickstep}></lightning-progress-step>
+            <lightning-progress-step label="Step 2" value="2" onclick={handleonclickstep}></lightning-progress-step>
+            <lightning-progress-step label="Step 3" value="3" onclick={handleonclickstep}></lightning-progress-step>
+        </lightning-progress-indicator>
+
+        <!-- STEP 1 -->
+        <template if:true={isStepOne}>
+            <div class="slds-m-vertical_medium">
+                <p><strong>Selected Package Id:</strong> {selectedPackageId}</p>
+            </div>
+
+            <lightning-datatable key-field="Id" data={paginatedPackages} columns={columnsStep1}
+                onrowselection={handlePackageRowSelection} column-widths-mode="auto" max-row-selection="1">
+            </lightning-datatable>
+
+            <div class="slds-m-top_small slds-align_absolute-center">
+                <lightning-button label="Previous" onclick={handlePreviousPackagePage}
+                    disabled={isFirstPackagePage}></lightning-button>
+                <span class="slds-m-horizontal_small">Page {currentPackagePage} of {totalPackagePages}</span>
+                <lightning-button label="Next" onclick={handleNextPackagePage}
+                    disabled={isLastPackagePage}></lightning-button>
+            </div>
+        </template>
+
+        <!-- STEP 2 -->
+        <template if:true={isStepTwo}>
+            <lightning-card title="Select Products">
+                <div class="slds-p-around_small">
+                    <lightning-input label="Search Product by Name" placeholder="Enter Product Name" value={ProductName}
+                        onchange={searchHandleProduct}>
+                    </lightning-input>
+
+                    <template if:true={selectedPricebookName}>
+                        <p class="slds-m-top_small"><strong>Selected Price Book:</strong> {selectedPricebookName}</p>
+                    </template>
+
+                    <template if:true={allProducts}>
+                        <div class="scrollable-table">
+                            <lightning-datatable key-field="Id" data={allProducts} columns={columns} onrowselection={handleProductRowSelection}
+                                selected-rows={selectedProductRowIds} column-widths-mode="auto">
+                            </lightning-datatable>
+
+                        </div>
+                    </template>
+                </div>
+            </lightning-card>
+        </template>
+
+        <!-- STEP 3 -->
+        <template if:true={isStepThree}>
+            <lightning-card title="Edit Selected Products">
+                <lightning-datatable key-field="Id" data={selectedProducts} columns={editColumns}
+                    draft-values={draftValues} onsave={handleSave} hide-checkbox-column="true">
+                </lightning-datatable>
+            </lightning-card>
+        </template>
+
+        <!-- Buttons -->
+        <div class="slds-m-top_medium">
+            <template if:true={isEnablePrev}>
+                <lightning-button variant="neutral" label="Back" onclick={handlePrev}></lightning-button>
+            </template>
+            <template if:true={isEnablenext}>
+                <lightning-button class="slds-m-left_small" variant="brand" label="Next"
+                    onclick={handlenext}></lightning-button>
+            </template>
+            <template if:true={isEnablefinish}>
+                <lightning-button class="slds-m-left_small" variant="brand" label="Finish"
+                    onclick={handlefinish}></lightning-button>
+            </template>
+        </div>
+    </lightning-card>
+</template>

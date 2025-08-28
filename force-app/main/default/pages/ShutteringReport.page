@@ -1,0 +1,690 @@
+<apex:page controller="ShutteringReportController" sidebar="false" showHeader="false" applyHtmlTag="false" applyBodyTag="false"  contentType="application/vnd.ms-excel#ShutteringReport.xls"
+           cache="true">
+    <html>
+    <head>
+        <style type="text/css">
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 10pt;
+                margin: 0;
+                padding: 10px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 15px;
+            }
+            th, td {
+                border: 1px solid #dddddd;
+                text-align: left;
+                padding: 6px;
+                vertical-align: top;
+            }
+            th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+            .header {
+                text-align: center;
+                font-weight: bold;
+                font-size: 14pt;
+                margin-bottom: 15px;
+                text-decoration: underline;
+            }
+            .section-header {
+                background-color: #e6e6e6;
+                font-weight: bold;
+            }
+            .subtotal {
+                font-weight: bold;
+                background-color: #f2f2f2;
+            }
+            .total {
+                font-weight: bold;
+                background-color: #d9d9d9;
+            }
+            .indent {
+                padding-left: 20px;
+            }
+            .right-align {
+                text-align: right;
+            }
+            .center-align {
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">SHUTTERING REPORT</div>
+        
+        <!-- Basic Shuttering Information -->
+        <table>
+            <tr>
+                <td colspan="2"><strong>Size of Slab</strong></td>
+                <td><strong>Length (X-direction)</strong></td>
+                <td><strong>Breadth (Y-direction)</strong></td>
+                <td><strong>Height</strong></td>
+                <td><strong>Area (sqm)</strong></td>
+            </tr>
+            <tr>
+                <td colspan="2">Input Values</td>
+                <td class="right-align">{!shuttering.Length__c}</td>
+                <td class="right-align">{!shuttering.Breadth__c}</td>
+                <td class="right-align">{!shuttering.Height__c}</td>
+                <td class="right-align">{!shuttering.Area_sqm__c}</td>
+            </tr>
+        </table>
+        
+        <!-- Main Report Table -->
+        <table>
+            <tr>
+                <th class="center-align">Sr No</th>
+                <th>Description</th>
+                <th class="right-align">Length</th>
+                <th class="right-align">Breadth</th>
+                <th class="right-align">Height</th>
+                <th class="right-align">Area</th>
+                <th>Unit</th>
+                <th class="right-align">Quantity</th>
+                <th class="right-align">Rate</th>
+                <th class="right-align">Amount</th>
+                <th>Remark</th>
+            </tr>
+            
+            <!-- Section 1: Structural Material for Formwork -->
+            <tr class="section-header">
+                <td class="center-align">1</td>
+                <td colspan="10">Structural material for formwork</td>
+            </tr>
+            
+            <!-- Vertical Members -->
+            <tr>
+                <td class="center-align">A</td>
+                <td>Vertical Member</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <apex:repeat value="{!groupedLineItems1['Verticle members']}" var="item">
+                <tr>
+                    <td></td>
+                    <td class="indent">{!item.Items__c}</td>
+                    <td class="right-align">{!item.Constant__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="right-align">{!item.Quantity__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </apex:repeat>
+            
+            <tr>
+                <td></td>
+                <td>Total Numbers required</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Vertical_Members_Total_nos_required__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <tr class="subtotal">
+                <td></td>
+                <td>Total Numbers required with buffer</td>
+                <td class="right-align">{!shuttering.Buffer__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!verticalMembersTotalWithBuffer}</td>
+                <td class="right-align">{!shuttering.Vertical_Members_Rate__c}</td>
+                <td class="right-align">{!shuttering.Vertical_Members_Amount__c}</td>
+                <td></td>
+            </tr>
+            
+            <!-- Horizontal Members -->
+            <tr>
+                <td class="center-align">B</td>
+                <td>Horizontal Member</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <apex:repeat value="{!groupedLineItems1['Horizontal members']}" var="item">
+                <tr>
+                    <td></td>
+                    <td class="indent">{!item.Items__c}</td>
+                    <td class="right-align">{!item.Constant__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="right-align">{!item.Quantity__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </apex:repeat>
+            
+           <!-- <tr>
+                <td></td>
+                <td>Nos required vertical</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>-->
+            
+            <tr>
+                <td></td>
+                <td>Total nos required</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Horizontal_Members_Total_nos_required__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <tr class="subtotal">
+                <td></td>
+                <td>Total nos required with Buffer</td>
+                <td class="right-align">{!shuttering.Buffer__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!horizontalMembersTotalWithBuffer}</td>
+                <td class="right-align">{!shuttering.Horizontal_Members_Rate__c}</td>
+                <td class="right-align">{!shuttering.Horizontal_Members_Amount__c}</td>
+                <td></td>
+            </tr>
+            
+            <!-- U Jack -->
+            <tr>
+                <td class="center-align">C</td>
+                <td>U Jack</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <apex:repeat value="{!groupedLineItems1['U-Jack']}" var="item">
+                <tr>
+                    <td></td>
+                    <td class="indent">{!item.Items__c}</td>
+                    <td class="right-align">{!item.Constant__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="right-align">{!item.Quantity__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </apex:repeat>
+            
+            <tr>
+                <td></td>
+                <td>Total nos required</td>
+                <td class="right-align"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.U_Jack_Total_nos_required__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <tr class="subtotal">
+                <td></td>
+                <td>Total nos required with Buffer</td>
+                <td class="right-align">{!shuttering.Buffer__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!uJackTotalWithBuffer}</td>
+                <td class="right-align">{!shuttering.U_Jack_Rate__c}</td>
+                <td class="right-align">{!shuttering.U_Jack_Amount__c}</td>
+                <td></td>
+            </tr>
+            
+            <!-- Base Jack -->
+            <tr>
+                <td class="center-align">D</td>
+                <td>Base Jack</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <apex:repeat value="{!groupedLineItems1['Base Jack']}" var="item">
+                <tr>
+                    <td></td>
+                    <td class="indent">{!item.Items__c}</td>
+                    <td class="right-align">{!item.Constant__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="right-align">{!item.Quantity__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </apex:repeat>
+            
+            <tr>
+                <td></td>
+                <td>Total nos required</td>
+                <td class="right-align"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Base_Jack_Total_nos_required__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <tr class="subtotal">
+                <td></td>
+                <td>Total nos required with Buffer</td>
+                <td class="right-align">{!shuttering.Buffer__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!baseJackTotalWithBuffer}</td>
+                <td class="right-align">{!shuttering.Base_Jack_Rate__c}</td>
+                <td class="right-align">{!shuttering.Base_jack_Amount__c}</td>
+                <td></td>
+            </tr>
+            
+            <!-- Channels -->
+            <tr>
+                <td class="center-align">E</td>
+                <td>Channels</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <apex:repeat value="{!groupedLineItems1['Channels']}" var="item">
+                <tr>
+                    <td></td>
+                    <td class="indent">{!item.Items__c}</td>
+                    <td class="right-align">{!item.Constant__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="right-align">{!item.Quantity__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </apex:repeat>
+            
+            <tr>
+                <td></td>
+                <td>Total nos required</td>
+                <td class="right-align"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Channels_Total_nos_required__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <tr class="subtotal">
+                <td></td>
+                <td>Total nos required with Buffer</td>
+                <td class="right-align">{!shuttering.Buffer__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!channelsTotalWithBuffer}</td>
+                <td class="right-align">{!shuttering.Channels_Rate__c}</td>
+                <td class="right-align">{!shuttering.Channels_Amount__c}</td>
+                <td></td>
+            </tr>
+            
+            <!-- Secondary Battens -->
+            <tr>
+                <td class="center-align">F</td>
+                <td>Secondary Battens</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <apex:repeat value="{!groupedLineItems1['Secondary (Battens)']}" var="item">
+                <tr>
+                    <td></td>
+                    <td class="indent">{!item.Items__c}</td>
+                    <td class="right-align">{!item.Constant__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="right-align">{!item.Quantity__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </apex:repeat>
+            
+            <tr>
+                <td></td>
+                <td>Total nos required</td>
+                <td class="right-align"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Secondary_Battens_Total_nos_required__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <tr class="subtotal">
+                <td></td>
+                <td>Total nos required with Buffer</td>
+                <td class="right-align">{!shuttering.Buffer__c}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!secondaryBattensTotalWithBuffer}</td>
+                <td class="right-align">{!shuttering.Secondary_Battens_Rate__c}</td>
+                <td class="right-align">{!shuttering.Total_nos_with_Buffer__c}</td>
+                <td></td>
+            </tr>
+            
+            <!-- Summary for Structural Material -->
+            <tr class="total">
+                <td></td>
+                <td>Total per day</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Total_Amount_Per_Day__c}</td>
+                <td></td>
+            </tr>
+            
+            <tr class="total">
+                <td></td>
+                <td>Total per month</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Total_Days_in_a_Month__c}</td>
+                <td></td>
+                <td class="right-align">{!shuttering.Total_Amount_Per_Month__c}</td>
+                <td></td>
+            </tr>
+            
+            <tr class="total">
+                <td></td>
+                <td>Total if for Nos of months used</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Number_of_Months_used__c}</td>
+                <td></td>
+                <td class="right-align">{!shuttering.Total_Amount_for_no_of_Months_Used__c}</td>
+                <td></td>
+            </tr>
+            
+            <tr class="total">
+                <td></td>
+                <td>Material rate per sqm</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Material_rate_per_sqm__c}</td>
+                <td></td>
+            </tr>
+            
+            <!-- Section 2: Wooden Material for Formwork -->
+            <tr class="section-header">
+                <td class="center-align">2</td>
+                <td colspan="10">Wooden material for formwork</td>
+            </tr>
+            
+            <apex:repeat value="{!groupedLineItems2['Wooden material for formwork']}" var="item">
+                <tr>
+                    <td></td>
+                    <td>{!item.Item__c}</td>
+                    <td class="right-align">{!shuttering.Length_Wooden_Batten__c}</td>
+                    <td class="right-align">{!shuttering.Breadth_Wooden_Batten__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td>{!item.Unit_of_Measure__c}</td>
+                    <td class="right-align">{!item.Quantity__c}</td>
+                    <td class="right-align">{!item.Rate__c}</td>
+                    <td class="right-align">{!item.Amount__c}</td>
+                    <td></td>
+                </tr>
+            </apex:repeat>
+            
+            <tr class="subtotal">
+                <td></td>
+                <td>Total</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!woodenMaterialTotalAmount}</td>
+                <td></td>
+            </tr>
+            
+            <tr class="subtotal">
+                <td></td>
+                <td>Total for if nos of repetition done</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Nos_of_Repetitions_done__c}</td>
+                <td></td>
+                <td class="right-align">{!shuttering.Total_Amount_for_nos_of_repetition_done__c}</td>
+                <td></td>
+            </tr>
+            
+            <tr class="subtotal">
+                <td></td>
+                <td>Material rate per sqm</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td ></td>
+                <td class="right-align">{!shuttering.Wooden_Material_rate_per_sqm__c}</td>
+                <td></td>
+            </tr>
+            
+            <!-- Section 3: Accessories -->
+            <tr class="section-header">
+                <td class="center-align">3</td>
+                <td colspan="10">Accessories</td>
+            </tr>
+            
+            <apex:repeat value="{!groupedLineItems2['Accessories']}" var="item">
+                <tr>
+                    <td></td>
+                    <td>{!item.Item__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>{!item.Unit_of_Measure__c}</td>
+                    <td class="right-align">{!item.Quantity__c}</td>
+                    <td class="right-align">{!item.Rate__c}</td>
+                    <td class="right-align">{!item.Amount__c}</td>
+                    <td></td>
+                </tr>
+            </apex:repeat>
+            
+            <tr class="subtotal">
+                <td></td>
+                <td>Material rate per sqm</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Accessories_Material_rate_per_sqm__c}</td>
+                <td></td>
+            </tr>
+            <tr class="total">
+                <td></td>
+                <td>Total Material Rate</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td ></td>
+                <td class="right-align">{!shuttering.Total_Material_rate_per_sqm__c}</td>
+                <td></td>
+            </tr>
+            
+            <!-- Section 4: Labour -->
+            <tr class="section-header">
+                <td class="center-align">4</td>
+                <td colspan="10">Labour</td>
+            </tr>
+            
+            <apex:repeat value="{!groupedLineItems2['Labour']}" var="item">
+                <tr>
+                    <td></td>
+                    <td>{!item.Item__c}</td>
+                    <td class="right-align">{!item.Constant__c}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>{!item.Unit_of_Measure__c}</td>
+                    <td class="right-align">{!item.Quantity__c}</td>
+                    <td class="right-align">{!item.Rate__c}</td>
+                    <td class="right-align">{!item.Amount__c}</td>
+                    <td></td>
+                </tr>
+            </apex:repeat>
+            
+            <tr class="total">
+                <td></td>
+                <td>Total Labour rate</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!labourTotalAmount}</td>
+                <td></td>
+            </tr>
+            
+            <tr class="total">
+                <td></td>
+                <td>Total rate material + labour</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="right-align">{!shuttering.Total_rate_material_labour__c}</td>
+                <td></td>
+            </tr>
+        </table>
+    </body>
+    </html>
+</apex:page>

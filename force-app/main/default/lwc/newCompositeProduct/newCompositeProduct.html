@@ -1,0 +1,57 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal slds-fade-in-open slds-modal_large">
+        <div class="slds-modal__container">
+            <button class="slds-button slds-button_icon slds-modal__close" onclick={handleCancelx}>
+                <lightning-icon icon-name="utility:close" alternative-text="Close"></lightning-icon>
+                <span class="slds-assistive-text">Cancel and close</span>
+            </button>
+
+            <div class="slds-modal__header">
+                <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Select Product</h1>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <lightning-progress-indicator current-step={currentStep} type="base" variant="base">
+                    <lightning-progress-step label="Step 1" value="1"
+                        onclick={handleonclickstep}></lightning-progress-step>
+                    <lightning-progress-step label="Step 2" value="2"
+                        onclick={handleonclickstep}></lightning-progress-step>
+                </lightning-progress-indicator>
+
+                <template if:true={isStepOne}>
+                    <lightning-card title="Select Products">
+                        <template if:true={productEntries}>
+                            <lightning-datatable key-field="Id" data={productEntries} columns={columns}
+                                onrowselection={handleProductRowSelection} column-widths-mode="auto">
+                            </lightning-datatable>
+                        </template>
+                    </lightning-card>
+                </template>
+
+                <template if:true={isStepTwo}>
+                    <lightning-card title="Edit Selected Products">
+                        <lightning-datatable key-field="Id" data={selectedProducts} columns={editColumns}
+                            draft-values={draftValues} onsave={handleSave} hide-checkbox-column="true">
+                        </lightning-datatable>
+                    </lightning-card>
+                </template>
+            </div>
+
+            <div class="slds-modal__footer">
+                <template if:true={isEnablePrev}>
+                    <lightning-button variant="brand" label="Back" onclick={handlePrev}></lightning-button>
+                </template>
+                <template if:true={isEnablecancel}>
+                    <lightning-button variant="brand" label="Cancel" onclick={handlecancel}></lightning-button>
+                </template>
+                <template if:true={isEnablenext}>
+                    <lightning-button variant="brand" label="Next" onclick={handlenext}></lightning-button>
+                </template>
+                <template if:true={isEnablefinish}>
+                    <lightning-button variant="brand" label="Save" onclick={handlefinish}></lightning-button>
+                </template>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

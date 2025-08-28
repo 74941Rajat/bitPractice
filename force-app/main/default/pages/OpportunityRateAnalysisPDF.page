@@ -1,0 +1,94 @@
+<apex:page controller="OpportunityRateAnalysisReportController" renderAs="pdf">
+    <!-- Company Header -->
+    <table style="width: 100%; border-bottom: 2px solid #000; margin-bottom: 20px; padding-bottom: 10px;">
+        <tr>
+            <td style="width: 80px; vertical-align: top;">
+                <img src="{!URLFOR($Resource.SconLogo)}" style="height: 60px;" />
+            </td>
+            <td style="padding-left: 15px; vertical-align: top; font-size: 11px;">
+                <div style="font-size: 16px; font-weight: bold;">SCON PROJECTS PVT LTD</div>
+                SAMARTH HOUSE, Survey No. 116/3/1, 3/3, 3/10,<br/>
+                Pune-Bangalore Highway, Nr. Shell Petrol Pump,<br/>
+                Warje, Pune, Maharashtra, INDIA 411058<br/>
+                Phone: +91-20-25286425<br/>
+                Email: info@sconprojects.com
+            </td>
+        </tr>
+    </table>
+
+    <!-- Report Title -->
+    <h2 style="text-align:center;">{!groupedRateAnalyses[0].tenderName} Tender Rate Analysis Report</h2>
+
+    <!-- Report Content -->
+    <apex:variable var="index" value="{!0}" />
+    <apex:repeat value="{!groupedRateAnalyses}" var="group">
+        <!-- Conditional page break (not on first loop) -->
+        <div style="{!IF(index == 0, '', 'page-break-before: always;')}">
+            <h3>Rate Analysis: {!group.rateAnalysisName}</h3>
+            <p><b>Tender:</b> {!group.tenderName} | <b>Project:</b> {!group.projectName}</p>
+
+            <table border="1" cellpadding="5" cellspacing="0" width="100%" style="border-collapse: collapse; font-size:12px;">
+                <thead style="background-color:#f0f0f0;">
+                    <tr>
+                        <th style="width: 25%;">Section</th>
+                        <th style="width: 35%;">Category</th>
+                        <th style="width: 20%;">Amount With OHP</th>
+                        <th style="width: 20%;">Amount Without OHP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:variable var="totalWithOHP" value="{!0.0}" />
+                    <apex:variable var="totalWithoutOHP" value="{!0.0}" />
+
+                    <apex:repeat value="{!group.sectionMap}" var="section">
+                        <apex:repeat value="{!group.sectionMap[section]}" var="trn">
+                            <apex:variable var="firstId" value="{!group.sectionMap[section][0].Id}" />
+                            <tr>
+                                <td>
+                                    <apex:outputText rendered="{!trn.Id == firstId}" value="{!section}" />
+                                </td>
+                                <td>{!trn.Category_on_Tender__c}</td>
+                                <td>
+                                    &#8377;
+<apex:outputText value="{0, number, ##,##0.00}">
+                                        <apex:param value="{!trn.Amt_with_OHP__c}" />
+                                    </apex:outputText>
+                                </td>
+                                <td>
+                                    &#8377;
+<apex:outputText value="{0, number, ##,##0.00}">
+                                        <apex:param value="{!trn.sum_of_description_Amt__c}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+
+                            <!-- Totals -->
+                            <apex:variable var="totalWithOHP" value="{!totalWithOHP + trn.Amt_with_OHP__c}" />
+                            <apex:variable var="totalWithoutOHP" value="{!totalWithoutOHP + trn.sum_of_description_Amt__c}" />
+                        </apex:repeat>
+                    </apex:repeat>
+
+                    <!-- Total Row -->
+                    <tr style="font-weight: bold; background-color: #f9f9f9;">
+                        <td colspan="2" style="text-align: right;">Total:</td>
+                        <td>
+                           &#8377;
+<apex:outputText value="{0, number, ##,##0.00}">
+                                <apex:param value="{!group.totalWithOHP}" />
+                            </apex:outputText>
+                        </td>
+                        <td>
+                           &#8377;
+<apex:outputText value="{0, number, ##,##0.00}">
+                                <apex:param value="{!group.totalWithoutOHP}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Increment index -->
+        <apex:variable var="index" value="{!index + 1}" />
+    </apex:repeat>
+</apex:page>

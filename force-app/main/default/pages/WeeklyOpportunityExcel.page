@@ -1,0 +1,74 @@
+<apex:page controller="WeeklyReportController" contentType="application/vnd.ms-excel#Weekly_Opportunity_Report.xls" cache="true">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <style>
+        .stage-header {
+            background-color: #FFFACD;
+            font-weight: bold;
+            text-align: left;
+            font-size: 14px;
+        }
+        .table-header {
+            background-color: #ADD8E6;
+            font-weight: bold;
+            text-align: center;
+        }
+        .table-cell {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<apex:repeat value="{!stageNames}" var="stage">
+    <!-- Get max number of updates for current stage -->
+    <apex:variable var="maxUpdates" value="{!wrapperIndexList.size}" />
+    <apex:variable var="totalCols" value="{!5 + (maxUpdates * 2)}" />
+
+    <table border="1" style="width:100%; border-collapse: collapse;">
+        <!-- Stage Header -->
+        <tr>
+            <td colspan="{!totalCols}" class="stage-header">Stage: {!stage}</td>
+        </tr>
+
+        <!-- Header Row -->
+        <tr>
+            <th class="table-header">Opportunity Name</th>
+            <th class="table-header">Project Location</th>
+            <th class="table-header">Scope</th>
+            <th class="table-header">Original Submission Date</th>
+            <th class="table-header">Original Tender Amount</th>
+
+            <apex:repeat value="{!wrapperIndexList}" var="idx">
+                <th class="table-header">Updated Submission {!idx + 1}</th>
+                <th class="table-header">Updated Tender Amount {!idx + 1}</th>
+            </apex:repeat>
+        </tr>
+
+        <!-- Data Rows -->
+        <apex:repeat value="{!stageToWrapperMap[stage]}" var="wrap">
+            <tr>
+                <td class="table-cell">{!wrap.opp.Name}</td>
+                <td class="table-cell">{!wrap.projectLocation}</td>
+                <td class="table-cell">{!wrap.scopeName}</td>
+                <td class="table-cell">{!wrap.originalSubmissionDate}</td>
+                <td class="table-cell">{!wrap.originalAmount}</td>
+
+                <!-- Dynamically output updated submissions and amounts -->
+                <apex:repeat value="{!wrapperIndexList}" var="idx">
+                    <td class="table-cell">
+                        <apex:outputText value="{!IF(idx < wrap.updatedSubmissionDates.size, wrap.updatedSubmissionDates[idx], '')}" />
+                    </td>
+                    <td class="table-cell">
+                        <apex:outputText value="{!IF(idx < wrap.updatedAmounts.size, wrap.updatedAmounts[idx], '')}" />
+                    </td>
+                </apex:repeat>
+            </tr>
+        </apex:repeat>
+    </table>
+    <br/>
+</apex:repeat>
+
+</body>
+</html>
+</apex:page>
